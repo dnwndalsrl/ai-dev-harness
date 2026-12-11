@@ -28,4 +28,4 @@ Protect credentials, personal data, and user work. Preserve authorization, valid
 
 ## 7. Workflow & Tool Coordination
 
-Use relevant Superpowers skills when available and consistent with user authorization. Reuse adequate designs and keep one implementation plan when needed. Read project design guidance before UI work. The main agent owns integration and verification. Use subagents or worktrees only when authorized and when they materially help.
+Choose available methods that meet the project's quality criteria within the user's authorization. Reuse adequate designs and keep one implementation plan when needed. Read project design guidance before UI work. The main agent owns integration and verification. Use subagents or worktrees only when authorized and when they materially help.

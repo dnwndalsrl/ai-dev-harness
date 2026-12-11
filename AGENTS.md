@@ -36,6 +36,6 @@ Change production databases, external systems and deployment environments only w
 
 ## 7. Workflow & Tool Coordination
 
-Apply relevant Superpowers skills within the user's instructions and approvals. Maintain one implementation plan across Codex Plan and Superpowers. Before UI or style work, read the project's DESIGN.md when present and reuse existing design tokens and shared components.
+Choose methods that meet the project's quality criteria within the user's authorization. Keep one implementation plan. Before UI or style work, read the project's DESIGN.md when present and reuse existing design tokens and shared components.
 
 The main agent owns integration and final verification. Use subagents or Git worktrees only when permitted and when delegation or isolation materially helps the task.

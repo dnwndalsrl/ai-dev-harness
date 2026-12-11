@@ -23,7 +23,7 @@ v1.0.0 이후 승인된 PRD에서 로컬 인수까지 이어가는 운영 지침
 ### Validation
 
 - KitDesk의 개발 기록에서 PRD 기반 작업 선택·설계 승인·독립 코드 및 보안 리뷰를 확인했다. 인수 검사 AT-01~10, Node 검사 17개, 압축 해제 후 릴리스 검사 5개가 통과했다. 별도 디자인 실험에서는 구현안의 독립 검토와 이미지 시안의 승인 보류가 각각 기록됐다.
-- Weekender에서 shadcn/ui 환경 준비와 컴포넌트 실행을 확인했다. 제품별 기록은 각 시험 당시 후보에 대한 근거이며 이번 RC에서 제품 전체를 재실행하지 않았다. [검증 범위와 증거](docs/harness-validation-summary.md)
+- Weekender에서 shadcn/ui 환경 준비와 컴포넌트 실행을 확인했다. 제품별 기록은 각 시험 당시 후보에 대한 근거이며 이번 RC에서 제품 전체를 재실행하지 않았다. [검증 범위와 증거](docs/maintenance/harness-validation-summary.md)
 
 ### Known Limitations
 
@@ -36,4 +36,4 @@ v1.0.0 이후 승인된 PRD에서 로컬 인수까지 이어가는 운영 지침
 - 기능 단언 RED와 준비·환경 실패의 구분, 동일 검사 GREEN 연결, 실행별 증거, 승인·권한·측정 기록 기준을 보강했다.
 - 계정 전환·세션 경합·BFCache, 부분 목록과 재시도, 상태별 대비와 확대 검사를 프로젝트 기능에 맞게 선택하도록 명시했다.
 - 전역 지침 후보, PRD·아키텍처 템플릿, 프로젝트 초기화·개발 생명주기, 재사용 시작 프롬프트를 추가했다.
-- 이전 파일럿의 검증 범위·한계와 문서 기반 초기화 검증을 [Harness 검증 요약](docs/harness-validation-summary.md)에 기록했다.
+- 이전 파일럿의 검증 범위·한계와 문서 기반 초기화 검증을 [Harness 검증 요약](docs/maintenance/harness-validation-summary.md)에 기록했다.
