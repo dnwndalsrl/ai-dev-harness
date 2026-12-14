@@ -10,7 +10,7 @@
 
 ![핵심 가치의 우선순위: 1. 기능·디자인·사용성의 완성도, 2. 승인 범위 안의 자율 진행, 3. 절차와 기록의 간소화, 4. 재작업 감소와 필요한 검증에 집중](docs/assets/harness-values.png)
 
-[기획 시작 요청문](prompts/create-prd.md) · [개발 시작 요청문](prompts/new-project.md) · [기획서 양식](templates/PRD.md) · [v1.1.0-rc.3 사전 릴리스 변경 이력](CHANGELOG.md)
+[기획 시작 요청문](prompts/create-prd.md) · [개발 시작 요청문](prompts/new-project.md) · [기획서 양식](templates/PRD.md) · [릴리스 변경 이력](CHANGELOG.md)
 
 ## 어디서 시작하나요?
 
