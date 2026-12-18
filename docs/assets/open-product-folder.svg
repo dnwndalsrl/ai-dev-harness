@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="348" viewBox="0 0 1000 348" font-family="Noto Sans CJK KR, sans-serif">
+<rect x="1" y="1" width="998" height="346" rx="26" fill="#F3F7F3" stroke="#D9E5DF" stroke-width="2"/>
+<text x="39" y="53" text-anchor="start" fill="#123E38" font-size="30" font-weight="700" letter-spacing="-1.1099999999999999">두 폴더를 나란히 두고, 제품 폴더를 여세요.</text>
+<path d="M40 80H960" fill="none" stroke="#CEE0D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="107" width="442" height="207" rx="18" fill="#FFFFFF" stroke="#D3E3DB" stroke-width="1.6"/>
+<rect x="500" y="107" width="464" height="207" rx="18" fill="#E2F8EC" stroke="#006856" stroke-width="2.6"/>
+<g transform="translate(66,143)">
+<path d="M0 15Q0 6 9 6H42L56 19H113Q122 19 122 28V89Q122 98 113 98H9Q0 98 0 89Z" fill="#E6A337" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="10" y="29" width="102" height="53" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<path d="M0 46Q0 37 10 37H112Q122 37 122 46V89Q122 98 113 98H9Q0 98 0 89Z" fill="#FFD578" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M111 202Q120 200 127 205Q136 200 143 202V224Q135 222 127 227Q119 222 111 224ZM127 205V227" fill="none" stroke="#123E38" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="174" text-anchor="start" fill="#123E38" font-size="26" font-weight="700" letter-spacing="-0.962">ai-dev-harness</text>
+<text x="210" y="214" text-anchor="start" fill="#45645E" font-size="21" font-weight="400" letter-spacing="-0.7769999999999999">다운로드한 지침</text>
+<text x="66" y="285" text-anchor="start" fill="#45645E" font-size="21" font-weight="400" letter-spacing="-0.7769999999999999">압축을 풀고 이 이름으로 바꿔요.</text>
+<g transform="translate(530,143)">
+<path d="M0 15Q0 6 9 6H42L56 19H113Q122 19 122 28V89Q122 98 113 98H9Q0 98 0 89Z" fill="#123E38" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="10" y="29" width="102" height="53" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<path d="M0 46Q0 37 10 37H112Q122 37 122 46V89Q122 98 113 98H9Q0 98 0 89Z" fill="#098573" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M615 213L630 262L639 247L653 261L661 253L647 239L665 234Z" fill="#FFFFFF" stroke="#123E38" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M662 154q0 12 12 12q-12 0 -12 12q0 -12 -12 -12q12 0 12 -12" fill="#EB9D28" stroke="#EB9D28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="174" text-anchor="start" fill="#123E38" font-size="26" font-weight="700" letter-spacing="-0.962">my-product</text>
+<text x="690" y="214" text-anchor="start" fill="#45645E" font-size="21" font-weight="400" letter-spacing="-0.7769999999999999">제품을 만들 폴더</text>
+<circle cx="545" cy="277" r="12" fill="#006856"/>
+<path d="M540 277l4 4 7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="285" text-anchor="start" fill="#006856" font-size="22" font-weight="700" letter-spacing="-0.814">Codex에서 이 폴더를 여세요.</text>
+</svg>
