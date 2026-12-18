@@ -1,12 +1,14 @@
 # Changelog
 
+아래 내용은 릴리스 당시의 기록이다. 현재 개발에는 [개발 절차](workflows/development-lifecycle.md)를 적용한다.
+
 ## v1.1.0-rc.4 · 2026-12-15 · 사전 릴리스
 
 ### 디자인 개발과 검토
 
 - 승인된 PRD와 실제 서비스 화면, 적합한 Awesome DESIGN.md 자료에서 제품별 기준을 정한다. 사용자 제공 디자인 시스템을 우선하고 없으면 제품에 맞게 구성한다.
 - 대표 시안은 한 가지 주 경로로 만든다. 적합성·연결·승인 조건을 갖추면 Stitch를 우선한다. 선택 사항인 Stitch를 쓸 수 없으면 직접 실행 시안 등 승인된 경로로 진행한다. 필수 지정 도구는 사용 중 막혀도 임의 대체하지 않는다.
-- 실제 화면의 시각 품질·화면 간 일관성·승인 설계 충실도를 각각 판정하도록 QA 양식을 보완했다. 기본 검토와 필요한 독립 검토를 유지하고 추가 전문 스킬은 구체적인 문제에만 선택한다. [디자인 절차](workflows/design-development.md) · [도구 선택표](design/reference-catalog.md)
+- 실제 화면의 시각 품질·화면 간 일관성·승인 설계 충실도를 각각 판정하도록 QA 양식을 보완했다. 기본 검토와 필요한 독립 검토를 유지하고 추가 전문 스킬은 구체적인 문제에만 선택한다. [디자인 절차](workflows/design-development.md) · [당시 도구 선택표](https://github.com/dnwndalsrl/ai-dev-harness/blob/a5c3c0be15fb22623f2f01f6881312e0da423815/design/reference-catalog.md)
 
 ### 대표 과업 검증 · 2026-12-11 준비본
 

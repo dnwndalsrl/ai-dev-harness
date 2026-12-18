@@ -1,8 +1,15 @@
 # Run with PowerShell 7. Check the working copy, including new documentation.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$files = @(git -C $root -c core.quotepath=false ls-files --cached --others --exclude-standard)
-if ($LASTEXITCODE -ne 0 -or !$files.Count) { throw 'Cannot enumerate Harness files' }
+if (Test-Path -LiteralPath (Join-Path $root '.git')) {
+    $files = @(git -C $root -c core.quotepath=false ls-files --cached --others --exclude-standard)
+    if ($LASTEXITCODE -ne 0 -or !$files.Count) { throw 'Cannot enumerate Harness files' }
+} else {
+    # Also support the extracted distribution without a parent checkout.
+    $files = @(Get-ChildItem -LiteralPath $root -File -Recurse | ForEach-Object {
+        [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/')
+    })
+}
 # An unstaged move leaves the old path in the index.
 $docs = @($files | Where-Object {
     $_ -like '*.md' -and (Test-Path -LiteralPath (Join-Path $root $_) -PathType Leaf)
@@ -13,6 +20,29 @@ function Get-RelativeLinks($path) {
     foreach ($match in [regex]::Matches($body, '\[[^\]\r\n]+\]\(([^)\r\n]+)\)')) {
         $target = $match.Groups[1].Value
         if ($target -notmatch '^https?://') { $target }
+    }
+}
+
+$workflow = 'workflows/design-development.md'
+$catalog = 'design/reference-catalog.md'
+$entryPoints = @('workflows/project-bootstrap.md', 'workflows/development-lifecycle.md')
+foreach ($required in ($entryPoints + @($workflow, $catalog, 'README.md', 'prompts/create-prd.md',
+    'prompts/new-project.md', 'templates/AGENTS.md', 'templates/DESIGN.md', 'templates/QA.md',
+    'templates/PRD.md', 'templates/ARCHITECTURE.md'))) {
+    if ($required -cnotin $docs) { throw "Missing required document: $required" }
+}
+foreach ($doc in 'README.md', 'prompts/new-project.md') {
+    $requests = [regex]::Matches([IO.File]::ReadAllText((Join-Path $root $doc)), '(?s)```text\s+(.*?)```')
+    if ($doc -eq 'README.md') {
+        $planning = @($requests | Where-Object { $_.Value -cmatch '(?<![A-Za-z0-9_./-])prompts/create-prd\.md(?![A-Za-z0-9_./-])' })
+        if ($planning.Count -ne 1) { throw 'Check first planning request in README.md' }
+    }
+    $request = @($requests | Where-Object { $_.Value.Contains('workflows/') })
+    $paths = [regex]::Matches(($request.Value -join ' '), '[A-Za-z0-9_./-]+\.md')
+    $workflowPaths = @($paths.Value | Where-Object { $_ -like '*workflows/*' })
+    if ($request.Count -ne 1 -or !$workflowPaths.Count -or
+        (Compare-Object $entryPoints $workflowPaths -CaseSensitive)) {
+        throw "Check first development request in $doc"
     }
 }
 
@@ -30,6 +60,25 @@ foreach ($doc in $docs) {
     }
 }
 "Repository Markdown: $($docs.Count) documents, $links resolved local links"
+
+# Follow the same relative paths when preserving an uncommitted UI workflow.
+# Only adopted references belong in the product snapshot.
+function Test-DesignSnapshot($sources) {
+    $count = 0
+    foreach ($file in $sources) {
+        $path = Join-Path $root $file
+        foreach ($target in (Get-RelativeLinks $path)) {
+            $resolved = Join-Path (Split-Path -Parent $path) $target
+            $relative = [IO.Path]::GetRelativePath($root, $resolved).Replace('\', '/')
+            if ($relative -cnotin $sources) { throw "Unexpected snapshot dependency in ${file}: $target" }
+            $count++
+        }
+    }
+    "Design snapshot: $($sources.Count) files, $count local links"
+}
+$designSources = @($workflow, 'templates/DESIGN.md', 'policies/agent-operation.md', 'policies/quality-assurance.md')
+Test-DesignSnapshot $designSources
+Test-DesignSnapshot ($designSources + $catalog)
 
 # Exercise the documented copy destinations without writing to a product.
 $bootstrap = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $root 'workflows/project-bootstrap.md')
